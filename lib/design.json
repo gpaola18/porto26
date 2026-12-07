@@ -1,0 +1,32 @@
+{
+  "display": {
+    "family": "Geist",
+    "weight": 700,
+    "width": 100
+  },
+  "body": {
+    "family": "Geist",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "label": {
+    "family": "Geist",
+    "weight": 600,
+    "width": 100
+  },
+  "buttons": "pill",
+  "colors": {
+    "light": "#ffffff",
+    "dark": "#0a0a0a"
+  },
+  "og": {
+    "bg": "#0a0a0a",
+    "ink": "#ececec",
+    "muted": "#8f8f8f",
+    "accent": "#8aaeff"
+  }
+}

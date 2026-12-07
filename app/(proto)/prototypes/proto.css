@@ -1,0 +1,134 @@
+/* Prototype pages: three ways to draw the same 402x874 screen.
+     embed   (html.embed, set before paint by the layout's script)
+             The screen fills the iframe. The host page draws the bezel.
+     phone   a real phone, or a window narrower than 480px: full bleed.
+     frame   everything else: the screen inside the phone frame, scaled to fit
+             the window with a transform (never zoom). */
+
+:root {
+  /* Viewport tokens. Use these, never raw dvh or env(): see lib/proto/geometry.ts. */
+  --app-h: 874px;
+  --safe-top: 62px;
+  --safe-bottom: 34px;
+}
+
+html, body { margin: 0; background: var(--bg-primary); }
+body { overflow: hidden; }
+
+.proto-stage {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--bg-secondary);
+}
+
+.proto-frame {
+  position: relative;
+  width: 439.67px;
+  height: 905.34px;
+  transform: scale(var(--proto-scale, 1));
+  transform-origin: center;
+}
+
+.proto-screen {
+  position: absolute;
+  left: 18.67px;
+  top: 15.67px;
+  width: 402px;
+  height: 874px;
+  border-radius: 55px;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  contain: paint;
+}
+
+.proto-hw {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.proto-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  scrollbar-width: none;
+}
+.proto-scroll::-webkit-scrollbar { display: none; }
+
+.proto-status {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--safe-top);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 34px 0 42px;
+  font-size: 16px;
+  font-weight: 600;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(var(--bg-primary), transparent);
+}
+
+.proto-home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 134px;
+  height: 5px;
+  margin-left: -67px;
+  border-radius: 3px;
+  background: var(--text-primary);
+  opacity: 0.85;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#proto-overlay-root { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+#proto-overlay-root > * { pointer-events: auto; }
+
+/* The scripted cursor. Positioned in the screen's own unscaled pixels. */
+.proto-cursor {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  opacity: 0;
+  z-index: 30;
+  pointer-events: none;
+  transition: transform 600ms cubic-bezier(0.45, 0, 0.2, 1), opacity 200ms ease-out, scale 120ms ease-out;
+}
+.proto-cursor[data-visible] { opacity: 0.35; }
+.proto-cursor[data-pressed] { scale: 0.7; opacity: 0.55; }
+[data-autoplay-pressed] { filter: brightness(0.92); }
+@media (prefers-reduced-motion: reduce) { .proto-cursor { transition: none; } }
+
+/* Embed: the screen is the whole page. */
+html.embed .proto-stage { display: block; min-height: 0; background: none; }
+html.embed .proto-frame { width: 402px; height: 874px; transform: none; }
+html.embed .proto-screen { left: 0; top: 0; border-radius: 0; }
+html.embed .proto-hw { display: none; }
+
+/* Phone: full bleed, real device values. */
+@media (max-width: 479px), (pointer: coarse) and (max-width: 860px) {
+  :root:not(.embed) {
+    --app-h: 100dvh;
+    --safe-top: env(safe-area-inset-top);
+    --safe-bottom: env(safe-area-inset-bottom);
+  }
+  html:not(.embed) .proto-stage { display: block; background: none; }
+  html:not(.embed) .proto-frame { width: 100%; height: 100dvh; transform: none; }
+  html:not(.embed) .proto-screen { inset: 0; width: auto; height: auto; border-radius: 0; }
+  html:not(.embed) .proto-hw,
+  html:not(.embed) .proto-status,
+  html:not(.embed) .proto-home-indicator { display: none; }
+}

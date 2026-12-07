@@ -1,0 +1,48 @@
+{
+  "name": "bisque-folio-starter",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "npm run design",
+    "dev": "next dev",
+    "prebuild": "npm run design",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "design": "node scripts/design.mjs",
+    "check:contrast": "node scripts/design.mjs --check",
+    "audit:type": "node scripts/audit-type.mjs",
+    "images:blur": "node scripts/generate-blur-placeholders.mjs",
+    "images:placeholders": "node scripts/generate-placeholders.mjs",
+    "resume:pdf": "node scripts/generate-resume-pdf.mjs"
+  },
+  "dependencies": {
+    "@octokit/rest": "^22.0.1",
+    "@remixicon/react": "^4.9.0",
+    "@upstash/ratelimit": "^2.0.5",
+    "@upstash/redis": "^1.35.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
+    "clsx": "^2.1.1",
+    "gray-matter": "^4.0.3",
+    "next": "16.4.6",
+    "next-mdx-remote": "^6.0.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remark-smartypants": "^3.0.2",
+    "tailwind-merge": "^3.4.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "playwright": "^1.61.1",
+    "sharp": "0.35.5",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "yaml": "^2.8.0"
+  }
+}

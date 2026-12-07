@@ -1,0 +1,68 @@
+/* The phone frame, shared by the static <Device> block, the live <Prototype>
+   embed and the prototype shell. The bezel is an SVG drawn at 3x around a
+   402x874 screen, so everything is placed in percentages of it: it scales
+   with plain CSS and needs no JavaScript. */
+.device {
+  position: relative;
+  width: var(--device-w, 320px);
+  max-width: 100%;
+  aspect-ratio: 1319 / 2716;
+  margin-inline: auto;
+}
+
+.device-screen {
+  position: absolute;
+  left: 4.2465%;
+  top: 1.7304%;
+  width: 91.4329%;
+  height: 96.539%;
+  border-radius: 13.68% / 6.29%;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  contain: paint;
+}
+
+.device-screen > img,
+.device-screen > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.device-hw {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Browser and tablet chrome for wide screens: one plain rounded window with a
+   title bar, no image needed. */
+.window {
+  border-radius: var(--radius-content);
+  overflow: hidden;
+  background: var(--bg-secondary);
+  box-shadow: inset 0 0 0 1px var(--image-outline);
+}
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--bg-tertiary);
+}
+.window-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-medium);
+}
+.window > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

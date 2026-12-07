@@ -1,0 +1,80 @@
+---
+title: Sample case study
+subtitle: A short deck that says what this project was and why it mattered.
+description: Replace this with one sentence about the project. It shows on the project's card.
+seoDescription: Replace this with a sentence of 120 to 160 characters describing the project. Search results and link previews use it.
+date: "2025-06-01"
+company: Company name
+role: Product design and prototyping
+year: "2025"
+coverImage: /images/samples/cover.png
+tags: [Product design, Prototyping]
+featured: true
+order: 1
+---
+
+This file is a tour of every block you can use in a case study. Open it next to the page, change what you like, and delete what you don't need. When you are ready to write your own, ask Claude to run `/case-study` with a folder of your Figma exports and notes.
+
+## The problem
+
+Start with the situation, in plain words. Who was struggling, with what, and why it mattered. A few short paragraphs beat a long one. **Bold** a phrase if it deserves the eye, and add a [link](https://example.com) when something is worth reading elsewhere.
+
+<Outcomes>
+  <Stat value="+18%" label="Replace with a real number" />
+  <Stat value="3 weeks" label="Replace with a real number" />
+  <Stat value="12" label="Replace with a real number" />
+</Outcomes>
+
+![A plain markdown image. Its description doubles as the caption on case studies.](/images/samples/frame-a.png)
+
+## A wide frame
+
+Use `Figure` with `size="wide"` for a screen that needs more room than the text column, and `size="full"` for edge to edge.
+
+<Figure src="/images/samples/frame-wide.png" alt="A wide design frame" size="wide">A wide figure, with a caption.</Figure>
+
+## Frames side by side
+
+<Gallery cols="3">
+  <Shot src="/images/samples/frame-a.png" alt="Frame A">Option A</Shot>
+  <Shot src="/images/samples/frame-b.png" alt="Frame B">Option B</Shot>
+  <Shot src="/images/samples/frame-c.png" alt="Frame C">Option C</Shot>
+</Gallery>
+
+## Before and after
+
+Drag the handle, or use the arrow keys.
+
+<BeforeAfter before="/images/samples/before.png" after="/images/samples/after.png" beforeAlt="The original design" afterAlt="The redesign" />
+
+> The best line from a teammate or a user can run as a **pull quote** with a highlighted phrase.
+
+## A screen in a device
+
+<Device src="/images/samples/screen-1.png" alt="The home screen" width="280">A single screen in a phone frame.</Device>
+
+<Device src="/images/samples/frame-wide.png" alt="The dashboard" kind="browser">Or a wide screenshot in a browser window.</Device>
+
+## A walk through the flow
+
+As you scroll, the phone follows along. Each step is one screen and one sentence.
+
+<Flow>
+  <FlowStep src="/images/samples/screen-1.png" alt="Screen one">Start here, with the problem the person arrives with.</FlowStep>
+  <FlowStep src="/images/samples/screen-2.png" alt="Screen two">Then show the decision, and why it works.</FlowStep>
+  <FlowStep src="/images/samples/screen-3.png" alt="Screen three">End on the outcome.</FlowStep>
+</Flow>
+
+## The prototype, live
+
+This one plays itself, and takes over the moment you touch it. It lives in this repo at `app/(proto)/prototypes/sample`.
+
+<Prototype src="/prototypes/sample" autoplay="tour" poster="/images/samples/screen-1.png" alt="A sample plant-care prototype" note="A concept prototype. The content is illustrative." />
+
+<Callout title="Tip">
+Any https link works too: a Figma prototype, a deployed app, a Loom. Paste the address as `src` and it embeds.
+</Callout>
+
+## What I would do differently
+
+Close honestly. What you learned, what you would change, and what is next.
